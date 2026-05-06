@@ -1,3 +1,10 @@
+## [1.40.3](https://github.com/powerhouse-inc/document-engineering/compare/v1.40.2...v1.40.3) (2026-05-06)
+
+
+### Bug Fixes
+
+* upgrade zod to version 4.3.6 ([6341087](https://github.com/powerhouse-inc/document-engineering/commit/6341087cfe2b60235f7cf10d588a0533dd75c2e6))
+
 ## [1.40.2](https://github.com/powerhouse-inc/document-engineering/compare/v1.40.1...v1.40.2) (2026-04-20)
 
 
