@@ -1,5 +1,5 @@
 import { type ComponentType, useState } from 'react'
-import { type Root, createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 
 /**
  * ESM-native reimplementation of the minimal `react-confirm` surface used by this package.
@@ -18,7 +18,7 @@ export type ConfirmDialogProps<P, R> = {
 
 export type ConfirmDialog<P, R> = ComponentType<ConfirmDialogProps<P, R>>
 
-type ConfirmableInjected<R> = {
+interface ConfirmableInjected<R> {
   dispose: () => void
   resolve: (value: R) => void
   reject: (value?: unknown) => void
@@ -50,7 +50,10 @@ export const confirmable = <P, R>(Component: ConfirmDialog<P, R>): ConfirmableCo
   return Confirmable
 }
 
-type MountRecord = { wrapper: HTMLElement; root: Root }
+interface MountRecord {
+  wrapper: HTMLElement
+  root: Root
+}
 const DEFAULT_UNMOUNT_DELAY_MS = 1000
 
 export const createConfirmation = <P, R>(
@@ -58,7 +61,7 @@ export const createConfirmation = <P, R>(
   unmountDelay: number = DEFAULT_UNMOUNT_DELAY_MS,
   mountingNode?: HTMLElement
 ): ((props: P) => Promise<R>) => {
-  return (props: P) => {
+  return async (props: P) => {
     let record: MountRecord | undefined
 
     const dispose = () => {
@@ -89,7 +92,7 @@ export const createConfirmation = <P, R>(
         dispose()
         return result
       },
-      (error) => {
+      async (error) => {
         dispose()
         return Promise.reject(error as Error)
       }

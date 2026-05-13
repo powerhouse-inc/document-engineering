@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { Select } from '../select/index.js'
 import { CircleFlag } from 'react-circle-flags'
-import countries, { type Countries } from 'world-countries'
+import { countries } from '../../../../scalars/lib/countries.js'
 import { SelectDiff } from '../select/select-diff.js'
 import type { CountryCodePickerProps } from './types.js'
 
@@ -33,7 +33,7 @@ const CountryCodePicker = React.forwardRef<HTMLButtonElement, CountryCodePickerP
   ) => {
     const [internalValue, setInternalValue] = useState(value ?? defaultValue ?? '')
 
-    const defaultOptions = (countries as unknown as Countries)
+    const defaultOptions = countries
       .filter(
         (country) => (includeDependentAreas ? true : country.independent) && country.cca2 !== 'AQ' // exclude Antarctica
       )
@@ -43,8 +43,8 @@ const CountryCodePicker = React.forwardRef<HTMLButtonElement, CountryCodePickerP
           optionFormat === 'CodesOnly'
             ? country.cca2
             : optionFormat === 'NamesAndCodes'
-              ? `${country.name.common} (${country.cca2})`
-              : country.name.common,
+              ? `${country.name} (${country.cca2})`
+              : country.name,
         icon: showFlagIcons
           ? () => <CircleFlag className="size-4" countryCode={country.cca2.toLowerCase()} height={16} />
           : undefined,

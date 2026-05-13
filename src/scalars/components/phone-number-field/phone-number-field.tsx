@@ -1,6 +1,6 @@
 'use client'
 
-import parsePhoneNumber from 'libphonenumber-js'
+import parsePhoneNumber from 'libphonenumber-js/min'
 import { PhoneNumberInput } from '../../../ui/components/data-entry/phone-number-input/index.js'
 import { withFieldValidation } from '../fragments/with-field-validation/index.js'
 import type { PhoneNumberFieldProps } from './types.js'

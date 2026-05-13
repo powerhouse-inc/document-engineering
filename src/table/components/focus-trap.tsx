@@ -1,4 +1,4 @@
-import { type FocusTrap as FocusTrapInstance, type Options, createFocusTrap } from 'focus-trap'
+import { createFocusTrap, type FocusTrap as FocusTrapInstance, type Options } from 'focus-trap'
 import { Children, cloneElement, isValidElement, type ReactNode, useEffect, useRef } from 'react'
 
 /**
@@ -16,7 +16,9 @@ export interface FocusTrapProps {
   children: ReactNode
 }
 
-type MutableRefObject<T> = { current: T }
+interface MutableRefObject<T> {
+  current: T
+}
 type ChildRef = ((instance: HTMLElement | null) => void) | MutableRefObject<HTMLElement | null> | null | undefined
 
 export const FocusTrap = ({ active, focusTrapOptions, children }: FocusTrapProps) => {

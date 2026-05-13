@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import parsePhoneNumber from 'libphonenumber-js'
+import parsePhoneNumber from 'libphonenumber-js/min'
 import { CircleFlag } from 'react-circle-flags'
 import { cn } from '../../../../../scalars/lib/index.js'
 import { type Change, diffSentences } from 'diff'

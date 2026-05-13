@@ -1,6 +1,6 @@
 import { type JSX, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CircleFlag } from 'react-circle-flags'
-import countries, { type Countries } from 'world-countries'
+import { countries } from '../../../../scalars/lib/countries.js'
 import {
   countDigitsBeforeCursor,
   formatPhoneNumber,
@@ -58,7 +58,7 @@ export const usePhoneNumberInput = ({
   }
 
   const options: SelectOption[] = useMemo(() => {
-    const defaultOptions = (countries as unknown as Countries)
+    const defaultOptions = countries
       .filter(
         (country) =>
           (includeDependentAreas ? true : country.independent) &&
