@@ -3,7 +3,7 @@
 import { CountryCodePicker } from '../../../ui/components/data-entry/country-code-picker/index.js'
 import { withFieldValidation } from '../fragments/with-field-validation/index.js'
 import type { CountryCodeFieldProps } from './types.js'
-import countries, { type Countries } from 'world-countries'
+import { countries } from '../../lib/countries.js'
 
 const CountryCodeField = withFieldValidation<CountryCodeFieldProps>(CountryCodePicker, {
   validations: {
@@ -14,7 +14,7 @@ const CountryCodeField = withFieldValidation<CountryCodeFieldProps>(CountryCodeP
           return true
         }
 
-        const validCountries = (countries as unknown as Countries)
+        const validCountries = countries
           .filter((country) => (includeDependentAreas ? true : country.independent) && country.cca2 !== 'AQ')
           .map((country) => country.cca2)
 

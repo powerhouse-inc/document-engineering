@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { debounce, zxcvbnAsync, zxcvbnOptions, type ZxcvbnResult } from '@zxcvbn-ts/core'
-import * as zxcvbnCommonPackage from '@zxcvbn-ts/language-common'
-import * as zxcvbnEnPackage from '@zxcvbn-ts/language-en'
 import { cn } from '../../../../scalars/lib/index.js'
 import { ProgressBar } from '../../../../scalars/components/fragments/progress-bar/index.js'
 import { FormMessage } from '../../../../scalars/components/fragments/form-message/index.js'
@@ -13,15 +11,21 @@ import {
   strengthValues,
 } from './utils.js'
 
-const options = {
-  dictionary: {
-    ...zxcvbnCommonPackage.dictionary,
-    ...zxcvbnEnPackage.dictionary,
-  },
-  graphs: zxcvbnCommonPackage.adjacencyGraphs,
-  useLevenshteinDistance: true,
+let zxcvbnOptionsPromise: Promise<void> | null = null
+const loadZxcvbnOptions = async (): Promise<void> => {
+  if (!zxcvbnOptionsPromise) {
+    zxcvbnOptionsPromise = Promise.all([import('@zxcvbn-ts/language-common'), import('@zxcvbn-ts/language-en')]).then(
+      ([common, en]) => {
+        zxcvbnOptions.setOptions({
+          dictionary: { ...common.dictionary, ...en.dictionary },
+          graphs: common.adjacencyGraphs,
+          useLevenshteinDistance: true,
+        })
+      }
+    )
+  }
+  return zxcvbnOptionsPromise
 }
-zxcvbnOptions.setOptions(options)
 
 const PasswordStrength = ({ password }: { password: string }) => {
   const [result, setResult] = useState<ZxcvbnResult | undefined>(undefined)
@@ -31,6 +35,7 @@ const PasswordStrength = ({ password }: { password: string }) => {
     () =>
       debounce(async (passwordToCheck: string) => {
         try {
+          await loadZxcvbnOptions()
           const response = await zxcvbnAsync(passwordToCheck)
           setResult(response)
         } catch (error) {

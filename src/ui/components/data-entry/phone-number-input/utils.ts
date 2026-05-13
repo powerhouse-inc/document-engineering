@@ -2,7 +2,7 @@ import parsePhoneNumber, {
   type CountryCode,
   formatIncompletePhoneNumber,
   getCountryCallingCode,
-} from 'libphonenumber-js'
+} from 'libphonenumber-js/min'
 
 export const getCallingCode = (countryCode: string): string | null => {
   try {
