@@ -1,3 +1,10 @@
+## [1.40.5](https://github.com/powerhouse-inc/document-engineering/compare/v1.40.4...v1.40.5) (2026-05-14)
+
+
+### Bug Fixes
+
+* **deps:** make graphql peer required, move graphql-upload to deps ([26d49aa](https://github.com/powerhouse-inc/document-engineering/commit/26d49aa5b94d524487d93f71cb90b0334cf96b3f))
+
 ## [1.40.4](https://github.com/powerhouse-inc/document-engineering/compare/v1.40.3...v1.40.4) (2026-05-14)
 
 
