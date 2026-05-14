@@ -148,18 +148,9 @@
   },
   "peerDependencies": {
     "graphql": "^16.9.0",
-    "graphql-upload": "^17.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "zod": "^4.0.0"
-  },
-  "peerDependenciesMeta": {
-    "graphql": {
-      "optional": true
-    },
-    "graphql-upload": {
-      "optional": true
-    }
   },
   "dependencies": {
     "@noble/hashes": "^1.8.0",
@@ -184,6 +175,7 @@
     "date-fns": "^4.1.0",
     "diff": "^7.0.0",
     "focus-trap": "^7.6.5",
+    "graphql-upload": "^17.0.0",
     "libphonenumber-js": "^1.12.11",
     "mime": "^4.0.7",
     "nanoid": "^5.0.9",

@@ -74,6 +74,9 @@ importers:
       focus-trap:
         specifier: ^7.6.5
         version: 7.6.5
+      graphql-upload:
+        specifier: ^17.0.0
+        version: 17.0.0(@types/express@5.0.3)(graphql@16.11.0)
       libphonenumber-js:
         specifier: ^1.12.11
         version: 1.12.24
@@ -246,9 +249,6 @@ importers:
       graphql:
         specifier: ^16.9.0
         version: 16.11.0
-      graphql-upload:
-        specifier: ^17.0.0
-        version: 17.0.0(@types/express@5.0.3)(graphql@16.11.0)
       happy-dom:
         specifier: ^20.0.0
         version: 20.0.0
