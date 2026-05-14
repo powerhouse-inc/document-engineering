@@ -143,13 +143,15 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.1",
     "vite": "^7.1.9",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.4",
+    "zod": "^4.0.0"
   },
   "peerDependencies": {
     "graphql": "^16.9.0",
     "graphql-upload": "^17.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "graphql": {
@@ -194,7 +196,6 @@
     "react-virtualized": "^9.22.6",
     "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.3.1",
-    "usehooks-ts": "^3.1.0",
-    "zod": "4.3.6"
+    "usehooks-ts": "^3.1.0"
   }
 }
