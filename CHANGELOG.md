@@ -1,3 +1,10 @@
+## [1.40.4](https://github.com/powerhouse-inc/document-engineering/compare/v1.40.3...v1.40.4) (2026-05-14)
+
+
+### Performance Improvements
+
+* **deps:** shrink install footprint by ~67MB ([6f041b4](https://github.com/powerhouse-inc/document-engineering/commit/6f041b4f70f67b54f7250f93d3f731ef7d58bdb6))
+
 ## [1.40.3](https://github.com/powerhouse-inc/document-engineering/compare/v1.40.2...v1.40.3) (2026-05-06)
 
 
