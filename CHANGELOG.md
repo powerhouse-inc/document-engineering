@@ -1,3 +1,10 @@
+## [1.40.6](https://github.com/powerhouse-inc/document-engineering/compare/v1.40.5...v1.40.6) (2026-12-22)
+
+
+### Bug Fixes
+
+* readable text in dark mode ([#231](https://github.com/powerhouse-inc/document-engineering/issues/231)) ([7bebcfc](https://github.com/powerhouse-inc/document-engineering/commit/7bebcfc7e2bd7ed32d0e7272724157988c8fecd3))
+
 ## [1.40.5](https://github.com/powerhouse-inc/document-engineering/compare/v1.40.4...v1.40.5) (2026-05-14)
 
 
