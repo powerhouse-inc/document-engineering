@@ -44,7 +44,7 @@ const ToggleDiff = ({
     <div className="flex flex-row items-center justify-end gap-2" data-testid="toggle-diff">
       <span
         className={cn(
-          'text-gray-700',
+          'text-gray-700 dark:text-gray-50',
           'font-inter text-sm font-semibold leading-[22px]',
           hasDifference.hasDiff && (viewMode === 'removal' || viewMode === 'mixed')
             ? hasDifference.type === 'removal'
@@ -67,7 +67,7 @@ const ToggleDiff = ({
 
       <span
         className={cn(
-          'text-gray-700',
+          'text-gray-700 dark:text-gray-50',
           'text-sm font-semibold leading-[22px]',
           hasDifference.hasDiff && (viewMode === 'addition' || viewMode === 'mixed')
             ? hasDifference.type === 'addition'

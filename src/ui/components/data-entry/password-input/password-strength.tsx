@@ -66,7 +66,7 @@ const PasswordStrength = ({ password }: { password: string }) => {
   return (
     <div className={cn('w-full flex flex-col gap-4 px-4 pt-2 pb-4 rounded-md')}>
       <div className={cn('w-full flex flex-col gap-2')}>
-        <h3 className={cn('text-sm font-semibold text-gray-900')}>Password strength</h3>
+        <h3 className={cn('text-sm font-semibold text-gray-900 dark:text-gray-50')}>Password strength</h3>
 
         <ProgressBar
           value={score !== undefined ? strengthValues[score] : showWeak ? strengthValues[0] : 0}
@@ -79,7 +79,7 @@ const PasswordStrength = ({ password }: { password: string }) => {
           )}
         />
 
-        <span className={cn('h-4 text-xs font-medium text-gray-600')}>
+        <span className={cn('h-4 text-xs font-medium text-gray-600 dark:text-gray-300')}>
           {score !== undefined ? strengthLabels[score] : showWeak ? strengthLabels[0] : ''}
         </span>
       </div>
@@ -87,7 +87,7 @@ const PasswordStrength = ({ password }: { password: string }) => {
       <hr className={cn('w-full border-t border-gray-300')} />
 
       <div className={cn('w-full flex flex-col gap-4')}>
-        <h4 className={cn('text-sm leading-[18px] font-medium text-gray-500')}>Suggestions</h4>
+        <h4 className={cn('text-sm leading-[18px] font-medium text-gray-500 dark:text-gray-400')}>Suggestions</h4>
         <ul className={cn('flex flex-col gap-2')}>
           {requirements.map((requirement) => (
             <FormMessage

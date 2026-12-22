@@ -16,7 +16,14 @@ interface IconRendererProps {
 const IconRenderer = ({ customIcon, asPlaceholder }: IconRendererProps) => {
   if (typeof customIcon === 'string') {
     return (
-      <Icon name={customIcon} size={24} className={cn('shrink-0', asPlaceholder ? 'text-gray-400' : 'text-gray-700')} />
+      <Icon
+        name={customIcon}
+        size={24}
+        className={cn(
+          'shrink-0',
+          asPlaceholder ? 'text-gray-400 dark:text-gray-500' : 'text-gray-700 dark:text-gray-50'
+        )}
+      />
     )
   }
   if (React.isValidElement(customIcon)) {
@@ -84,9 +91,9 @@ const IdAutocompleteDiff = ({
       )}
 
       {/* container for the entire fake PHID component */}
-      <div className={cn('relative w-full rounded-md bg-gray-100')}>
+      <div className={cn('relative w-full rounded-md bg-gray-100 dark:bg-slate-600')}>
         {/* input absolutely positioned */}
-        <div className={cn('absolute left-0 right-0 top-0 z-10 w-full rounded-md bg-gray-50')}>
+        <div className={cn('absolute left-0 right-0 top-0 z-10 w-full rounded-md bg-gray-50 dark:bg-slate-700')}>
           <SplittedInputDiff
             baseValue={baseValue}
             value={value}
@@ -138,7 +145,7 @@ const IdAutocompleteDiff = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          'truncate text-xs leading-[18px] text-blue-900 hover:underline focus-visible:outline-none'
+                          'truncate text-xs leading-[18px] text-blue-900 dark:text-blue-300 hover:underline focus-visible:outline-none'
                         )}
                       >
                         <TextDiff
@@ -146,7 +153,7 @@ const IdAutocompleteDiff = ({
                           value={previewPathText}
                           viewMode={viewMode === 'mixed' ? 'removal' : viewMode}
                           diffMode="sentences"
-                          className={cn('text-blue-900')}
+                          className={cn('text-blue-900 dark:text-blue-300')}
                         />
                       </a>
                     ) : (
@@ -155,7 +162,7 @@ const IdAutocompleteDiff = ({
                         value={previewPathText}
                         viewMode={viewMode === 'mixed' ? 'removal' : viewMode}
                         diffMode="sentences"
-                        className={cn('w-full truncate text-xs leading-[18px] text-gray-500')}
+                        className={cn('w-full truncate text-xs leading-[18px] text-gray-500 dark:text-gray-300')}
                       />
                     )}
                   </div>
@@ -193,7 +200,7 @@ const IdAutocompleteDiff = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           className={cn(
-                            'truncate text-xs leading-[18px] text-blue-900 hover:underline focus-visible:outline-none'
+                            'truncate text-xs leading-[18px] text-blue-900 dark:text-blue-300 hover:underline focus-visible:outline-none'
                           )}
                         >
                           <TextDiff
@@ -201,7 +208,7 @@ const IdAutocompleteDiff = ({
                             value={previewPathText}
                             viewMode="addition"
                             diffMode="sentences"
-                            className={cn('text-blue-900')}
+                            className={cn('text-blue-900 dark:text-blue-300')}
                           />
                         </a>
                       ) : (
@@ -210,7 +217,7 @@ const IdAutocompleteDiff = ({
                           value={previewPathText}
                           viewMode="addition"
                           diffMode="sentences"
-                          className={cn('w-full truncate text-xs leading-[18px] text-gray-500')}
+                          className={cn('w-full truncate text-xs leading-[18px] text-gray-500 dark:text-gray-300')}
                         />
                       )}
                     </div>
