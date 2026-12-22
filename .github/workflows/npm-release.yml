@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      id-token: write # needed for provenance data generation
+      id-token: write # signs in to npm as its trusted publisher, and signs the provenance
 
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,13 @@ jobs:
           version: 10
           run_install: false
 
+      # No registry-url: it would set up a token, which npm prefers over the
+      # trusted publisher.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: Install Dependencies
         run: pnpm install
 
@@ -35,5 +42,4 @@ jobs:
       - name: Release
         env:
             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-            NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: pnpm run release
