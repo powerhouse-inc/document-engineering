@@ -10,7 +10,7 @@ export const DropdownTrigger: React.FC<React.ComponentProps<typeof DropdownMenuP
   <DropdownMenuPrimitive.Trigger
     {...props}
     className={cn(
-      'flex h-9 w-full cursor-pointer items-center px-3 py-2 text-[14px] font-normal text-gray-900',
+      'flex h-9 w-full cursor-pointer items-center px-3 py-2 text-[14px] font-normal text-gray-900 dark:text-gray-50',
       'dark:border-charcoal-700 dark:bg-charcoal-900 rounded-md border border-gray-300 bg-white',
       'hover:border-gray-300 hover:bg-gray-100',
       'dark:hover:border-charcoal-700 dark:hover:bg-charcoal-800',

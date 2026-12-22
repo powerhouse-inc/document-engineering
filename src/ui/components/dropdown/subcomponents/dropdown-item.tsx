@@ -12,9 +12,9 @@ export const DropdownItem = React.forwardRef<
     ref={ref}
     className={cn([
       'focus:bg-accent focus:text-accent-foreground relative flex select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0',
-      'cursor-pointer gap-2 pl-3 font-normal text-gray-700',
+      'cursor-pointer gap-2 pl-3 font-normal text-gray-700 dark:text-gray-50',
       inset && 'pl-8',
-      'hover:bg-gray-100',
+      'hover:bg-gray-100 dark:hover:bg-slate-500',
       className,
     ])}
     {...props}
