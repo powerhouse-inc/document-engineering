@@ -42,7 +42,7 @@ const TimeSelector: React.FC<TimeSelectorProps> = ({ options, selectedValue, onS
                 'flex h-[37px] cursor-pointer items-center justify-center text-[12px] leading-[20px]',
                 selectedValue === option
                   ? 'rounded-[6px] border border-gray-300 bg-white px-3 py-2 font-normal text-gray-900'
-                  : 'h-[20px] w-[16px] font-normal text-gray-900'
+                  : 'h-[20px] w-[16px] font-normal text-gray-900 dark:text-gray-50'
               )}
             >
               {option}

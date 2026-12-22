@@ -101,7 +101,7 @@ const AIDInput = React.forwardRef<HTMLInputElement, AIDInputProps>(
                   value={previewAgentType ?? ''}
                   viewMode={viewMode === 'mixed' ? 'removal' : viewMode}
                   diffMode="sentences"
-                  className={cn('w-full text-right truncate text-xs leading-5 text-gray-500')}
+                  className={cn('w-full text-right truncate text-xs leading-5 text-gray-500 dark:text-gray-300')}
                 />
               )}
             </div>
@@ -118,7 +118,7 @@ const AIDInput = React.forwardRef<HTMLInputElement, AIDInputProps>(
                     value={previewAgentType}
                     viewMode="addition"
                     diffMode="sentences"
-                    className={cn('w-full text-right truncate text-xs leading-5 text-gray-500')}
+                    className={cn('w-full text-right truncate text-xs leading-5 text-gray-500 dark:text-gray-300')}
                   />
                 )}
               </div>

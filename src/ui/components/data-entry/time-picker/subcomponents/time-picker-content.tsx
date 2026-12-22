@@ -69,7 +69,9 @@ const TimePickerContent: React.FC<TimePickerContentProps> = ({
         }}
       >
         <TimeSelector options={hours} selectedValue={selectedHour} onSelect={setSelectedHour} isCyclic={true} />
-        <div className="flex items-center px-4 text-sm font-normal leading-[20px] text-gray-900">:</div>
+        <div className="flex items-center px-4 text-sm font-normal leading-[20px] text-gray-900 dark:text-gray-50">
+          :
+        </div>
         <TimeSelector options={minutes} selectedValue={selectedMinute} onSelect={setSelectedMinute} isCyclic={true} />
       </div>
       <div className="flex items-center justify-between pt-[25px] time-picker__buttons">

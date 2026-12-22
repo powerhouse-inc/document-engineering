@@ -14,7 +14,7 @@ const IconRenderer: React.FC<{
         size={24}
         className={cn(
           'shrink-0',
-          asPlaceholder ? 'text-gray-400 dark:text-gray-700' : 'text-gray-900 dark:text-gray-300'
+          asPlaceholder ? 'text-gray-400 dark:text-gray-500' : 'text-gray-900 dark:text-gray-300'
         )}
       />
     )
@@ -47,7 +47,7 @@ const ReloadButton: React.FC<{
         name={isFetchSelectedOptionSync ? 'Checkmark' : 'Reload'}
         size={16}
         className={cn(
-          'text-gray-500 dark:text-gray-600',
+          'text-gray-500 dark:text-gray-400',
           isLoadingSelectedOption && 'animate-spin',
           isFetchSelectedOptionSync && 'animate-in fade-in duration-500'
         )}
@@ -89,7 +89,7 @@ const IdAutocompleteListOption: React.FC<IdAutocompleteListOptionProps> = ({
       <span
         className={cn(
           'truncate text-xs leading-5',
-          asPlaceholder ? 'text-gray-400 dark:text-gray-700' : 'text-gray-500 dark:text-gray-600'
+          asPlaceholder ? 'text-gray-400 dark:text-gray-500' : 'text-gray-500 dark:text-gray-400'
         )}
       >
         {value}
@@ -105,7 +105,7 @@ const IdAutocompleteListOption: React.FC<IdAutocompleteListOptionProps> = ({
           <span
             className={cn(
               'truncate text-sm font-bold leading-5',
-              asPlaceholder ? 'text-gray-400 dark:text-gray-700' : 'text-gray-900 dark:text-gray-300'
+              asPlaceholder ? 'text-gray-400 dark:text-gray-500' : 'text-gray-900 dark:text-gray-300'
             )}
           >
             {title}
@@ -115,7 +115,9 @@ const IdAutocompleteListOption: React.FC<IdAutocompleteListOptionProps> = ({
               href={path.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn('truncate text-xs leading-5 text-blue-900 hover:underline focus-visible:outline-none')}
+              className={cn(
+                'truncate text-xs leading-5 text-blue-900 dark:text-blue-300 hover:underline focus-visible:outline-none'
+              )}
             >
               {path.text}
             </a>
@@ -123,7 +125,7 @@ const IdAutocompleteListOption: React.FC<IdAutocompleteListOptionProps> = ({
             <span
               className={cn(
                 'truncate text-xs leading-5',
-                asPlaceholder ? 'text-gray-400 dark:text-gray-700' : 'text-gray-500 dark:text-gray-600'
+                asPlaceholder ? 'text-gray-400 dark:text-gray-500' : 'text-gray-500 dark:text-gray-400'
               )}
             >
               {typeof path === 'object' ? path.text : path}
@@ -144,7 +146,7 @@ const IdAutocompleteListOption: React.FC<IdAutocompleteListOptionProps> = ({
           <span
             className={cn(
               'truncate text-xs leading-5',
-              asPlaceholder ? 'text-gray-400 dark:text-gray-700' : 'text-gray-500 dark:text-gray-600'
+              asPlaceholder ? 'text-gray-400 dark:text-gray-500' : 'text-gray-500 dark:text-gray-400'
             )}
           >
             {value}
@@ -156,7 +158,7 @@ const IdAutocompleteListOption: React.FC<IdAutocompleteListOptionProps> = ({
           <p
             className={cn(
               'line-clamp-2 text-xs leading-5',
-              asPlaceholder ? 'text-gray-400 dark:text-gray-700' : 'text-gray-900 dark:text-gray-300'
+              asPlaceholder ? 'text-gray-400 dark:text-gray-500' : 'text-gray-900 dark:text-gray-300'
             )}
           >
             {description}
@@ -168,7 +170,7 @@ const IdAutocompleteListOption: React.FC<IdAutocompleteListOptionProps> = ({
           <span
             className={cn(
               'truncate text-xs leading-5',
-              asPlaceholder ? 'text-gray-400 dark:text-gray-700' : 'text-gray-500 dark:text-gray-600'
+              asPlaceholder ? 'text-gray-400 dark:text-gray-500' : 'text-gray-500 dark:text-gray-400'
             )}
           >
             {extraProps.agentType}

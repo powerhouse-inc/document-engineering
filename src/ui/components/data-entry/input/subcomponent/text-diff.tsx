@@ -128,7 +128,7 @@ export const TextDiff = ({
           href={viewMode === 'removal' ? baseValue : value}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn('truncate text-blue-900 hover:underline focus-visible:outline-none')}
+          className={cn('truncate text-blue-900 dark:text-blue-300 hover:underline focus-visible:outline-none')}
         >
           {content}
         </a>
@@ -147,5 +147,5 @@ export const TextDiff = ({
     )
   }
 
-  return <span className={cn('leading-[18px] text-gray-700', bgColor, className)}>{content}</span>
+  return <span className={cn('leading-[18px] text-gray-700 dark:text-gray-50', bgColor, className)}>{content}</span>
 }
